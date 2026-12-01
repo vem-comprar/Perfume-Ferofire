@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perfume Ferofire | Sua presença, sua assinatura</title>
+  <meta name="description" content="Conheça o Perfume Ferofire. De R$ 155,90 por R$ 79,90, com frete grátis hoje e pagamento somente na entrega. Confira as condições." />
+  <meta property="og:title" content="Perfume Ferofire | Uma presença marcante" />
+  <meta property="og:description" content="Sua próxima fragrância favorita por R$ 79,90. Frete grátis hoje e pagamento na entrega. Confira a oferta Ferofire." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+
+  <!-- CSS -->
+  <style>
+    /* Design System & Tokens */
+    :root {
+      --font-sans: "DM Sans", sans-serif;
+      --font-display: "Barlow Condensed", sans-serif;
+      --font-editorial: "Playfair Display", serif;
+
+      --radius: 0.375rem;
+      --background: oklch(0.125 0.002 80);
+      --foreground: oklch(0.96 0.004 90);
+      --card: oklch(0.175 0.003 80);
+      --card-foreground: var(--foreground);
+      --primary: oklch(0.79 0.105 83);
+      --primary-foreground: oklch(0.16 0.008 80);
+      --secondary: oklch(0.22 0.005 80);
+      --secondary-foreground: var(--foreground);
+      --muted: oklch(0.24 0.004 80);
+      --muted-foreground: oklch(0.67 0.007 80);
+      --accent: oklch(0.86 0.10 85);
+      --accent-foreground: var(--primary-foreground);
+      --surface: oklch(0.16 0.002 80);
+      --paper: oklch(0.97 0.005 90);
+      --ink: oklch(0.2 0.004 80);
+      --border: oklch(0.28 0.005 80);
+    }
+
+    /* Reset & Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-color: var(--border);
+      letter-spacing: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 65px;
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: var(--font-sans);
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    ::selection {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Layout & Utilitários */
+    .page-width {
+      width: min(1200px, calc(100% - 96px));
+      margin-inline: auto;
+    }
+
+    /* Botões (equivalentes às variantes shadcn) */
+    .btn-purchase {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border: 1px solid var(--primary);
+      cursor: pointer;
+    }
+
+    .btn-purchase:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--foreground);
+      font-weight: 600;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .btn-outline:hover {
+      background-color: color-mix(in oklch, var(--primary) 12%, transparent);
+    }
+
+    .btn-outline svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .btn-link {
+      background: transparent;
+      border: none;
+      padding: 8px 12px;
+    }
+
+    .btn-link:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    /* Barra de Anúncio */
+    .announcement {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 38px;
+      background: var(--background);
+      color: var(--foreground);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .announcement svg {
+      width: 15px;
+      height: 15px;
+      color: var(--primary);
+    }
+
+    .announcement b {
+      color: var(--primary);
+      margin-inline: 6px;
+    }
+
+    /* Cabeçalho */
+    .site-header {
+      height: 94px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wordmark {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      text-decoration: none;
+    }
+
+    .wordmark span {
+      font-family: var(--font-sans);
+      font-size: 8px;
+      color: var(--muted-foreground);
+      margin-top: 8px;
+    }
+
+    .site-header nav {
+      display: flex;
+      gap: 36px;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    .site-header nav a:hover {
+      color: var(--primary);
+    }
+
+    .header-purchase {
+      height: 38px;
+      font-size: 10px;
+      border-color: var(--primary);
+      color: var(--primary);
+      padding-inline: 18px;
+    }
+
+    /* Hero */
+    .hero {
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      min-height: 710px;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding-top: 42px;
+      padding-bottom: 75px;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      max-width: 495px;
+    }
+
+    .eyebrow {
+      color: var(--primary);
+      font-size: 10px;
+      font-weight: 500;
+      margin-bottom: 23px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .eyebrow > span {
+      width: 18px;
+      height: 1px;
+      background: var(--primary);
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: 94px;
+      line-height: 0.94;
+      font-weight: 600;
+      margin-bottom: 26px;
+    }
+
+    .hero h1 > span:first-child {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 400;
+      margin-bottom: 15px;
+      color: var(--muted-foreground);
+    }
+
+    .hero h1 .headline-accent {
+      display: block;
+      color: var(--primary);
+      font-family: var(--font-editorial);
+      font-size: 31px;
+      line-height: 1.3;
+      font-weight: 400;
+      margin-top: 12px;
+    }
+
+    .hero h2 {
+      font-size: 21px;
+      font-weight: 500;
+      line-height: 1.45;
+      max-width: 425px;
+      margin-bottom: 13px;
+    }
+
+    .hero-description {
+      font-size: 12px;
+      line-height: 1.8;
+      color: var(--muted-foreground);
+      max-width: 410px;
+    }
+
+    .rating-placeholder {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin: 23px 0;
+    }
+
+    .stars {
+      display: flex;
+      gap: 3px;
+      color: var(--primary);
+    }
+
+    .stars svg {
+      width: 13px;
+      height: 13px;
+      fill: currentColor;
+    }
+
+    .rating-placeholder > span {
+      font-size: 10px;
+      color: var(--muted-foreground);
+    }
+
+    .rating-placeholder > span strong {
+      color: var(--foreground);
+      font-weight: 600;
+    }
+
+    .original-price {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    .saving {
+      font-size: 9px;
+      padding: 5px 8px;
+      border: 1px solid color-mix(in oklch, var(--primary) 25%, transparent);
+      border-radius: 3px;
+      color: var(--primary);
+      background: color-mix(in oklch, var(--primary) 6%, transparent);
+    }
+
+    .current-price {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-top: 4px;
+      margin-bottom: 17px;
+    }
+
+    .current-price > span {
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    .current-price strong {
+      font-size: 48px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--primary);
+    }
+
+    .purchase-button {
+      height: 53px;
+      padding: 0 23px;
+      font-size: 11px;
+      font-weight: 700;
+      gap: 24px;
+      border-radius: 4px;
+      transition: background 0.2s, transform 0.2s;
+      white-space: normal;
+      line-height: 1.4;
+    }
+
+    .purchase-button svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .hero-copy > .purchase-button {
+      width: 405px;
+      max-width: 100%;
+      justify-content: space-between;
+    }
+
+    .purchase-button:hover {
+      transform: translateY(-2px);
+    }
+
+    .reassurance {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 16px;
+      color: var(--muted-foreground);
+    }
+
+    .reassurance span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 9px;
+    }
+
+    .reassurance svg {
+      width: 12px;
+      height: 12px;
+      color: var(--primary);
+    }
+
+    .hero-product {
+      position: relative;
+      align-self: stretch;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-product img {
+      width: 640px;
+      max-width: none;
+      height: 590px;
+      object-fit: contain;
+      position: relative;
+      margin-top: -15px;
+      filter: drop-shadow(0 20px 28px color-mix(in oklch, var(--background) 80%, transparent));
+      animation: product-reveal 1s ease-out both;
+    }
+
+    .product-caption {
+      position: absolute;
+      right: 0;
+      top: 75px;
+      font-size: 8px;
+      color: var(--muted-foreground);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: right;
+      z-index: 1;
+    }
+
+    .product-note {
+      position: absolute;
+      bottom: 14px;
+      font-size: 8px;
+      color: var(--muted-foreground);
+    }
+
+    .discover {
+      position: absolute;
+      bottom: 25px;
+      left: 0;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 8px;
+      color: var(--muted-foreground);
+    }
+
+    .discover svg {
+      width: 13px;
+      height: 13px;
+      color: var(--primary);
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      border-block: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .trust-strip > div {
+      min-height: 74px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .trust-strip span {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 9px;
+      color: var(--muted-foreground);
+    }
+
+    .trust-strip svg {
+      width: 20px;
+      height: 20px;
+      color: var(--primary);
+      stroke-width: 1.3;
+    }
+
+    /* Seções Gerais */
+    .section-space {
+      padding-block: 95px;
+    }
+
+    .section-heading {
+      text-align: center;
+    }
+
+    .section-heading .eyebrow {
+      justify-content: center;
+    }
+
+    h2 {
+      font-weight: 500;
+    }
+
+    .section-heading h2,
+    .story-copy h2,
+    .faq-heading h2 {
+      font-size: 34px;
+      line-height: 1.35;
+    }
+
+    h2 em {
+      font-family: var(--font-editorial);
+      font-weight: 400;
+      color: var(--primary);
+    }
+
+    .section-heading > p:last-child {
+      color: var(--muted-foreground);
+      font-size: 12px;
+      margin-top: 20px;
+    }
+
+    /* Benefícios */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 46px;
+    }
+
+    .benefit {
+      padding: 26px 22px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--surface);
+    }
+
+    .benefit-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 27px;
+    }
+
+    .benefit-top svg {
+      width: 28px;
+      height: 28px;
+      color: var(--primary);
+      stroke-width: 1.2;
+    }
+
+    .benefit-top span {
+      font-family: var(--font-display);
+      font-size: 19px;
+      color: var(--muted-foreground);
+      opacity: 0.5;
+    }
+
+    .benefit h3 {
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .benefit p {
+      font-size: 11px;
+      line-height: 1.9;
+      color: var(--muted-foreground);
+    }
+
+    /* Story / O Perfume */
+    .story-section {
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .story-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 75px;
+      min-height: 590px;
+    }
+
+    .story-photo {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 590px;
+      overflow: hidden;
+    }
+
+    .story-photo img {
+      width: 440px;
+      height: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .story-watermark {
+      position: absolute;
+      top: 55px;
+      font-family: var(--font-display);
+      font-size: 96px;
+      opacity: 0.055;
+    }
+
+    .photo-caption {
+      position: absolute;
+      bottom: 50px;
+      font-size: 8px;
+      opacity: 0.65;
+    }
+
+    .story-copy .eyebrow {
+      color: var(--ink);
+      opacity: 0.7;
+    }
+
+    .story-copy h2 em {
+      color: var(--ink);
+    }
+
+    .gold-rule {
+      width: 40px;
+      height: 2px;
+      background: var(--primary);
+      margin-block: 25px;
+    }
+
+    .story-copy > p:not(.eyebrow) {
+      font-size: 13px;
+      line-height: 1.9;
+      opacity: 0.75;
+      max-width: 425px;
+      margin-bottom: 22px;
+    }
+
+    .story-detail {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0;
+      font-size: 11px;
+    }
+
+    .story-detail svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .story-copy .purchase-button {
+      margin-top: 20px;
+    }
+
+    /* Avaliações */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 43px;
+    }
+
+    .review {
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 27px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .review-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8px;
+      color: var(--primary);
+      letter-spacing: 0.06em;
+      margin-bottom: 20px;
+    }
+
+    .review-label span {
+      color: var(--muted-foreground);
+    }
+
+    .review h3 {
+      font-weight: 500;
+      font-size: 14px;
+      margin-top: 17px;
+    }
+
+    .review > p {
+      font-size: 12px;
+      color: var(--muted-foreground);
+      line-height: 1.9;
+      margin-top: 11px;
+      flex: 1;
+    }
+
+    .review-author {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      font-size: 10px;
+    }
+
+    .author-symbol {
+      width: 34px;
+      height: 34px;
+      background: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .review-author small {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--muted-foreground);
+      font-size: 9px;
+      margin-top: 4px;
+    }
+
+    .review-author small svg {
+      width: 11px;
+      height: 11px;
+      color: var(--primary);
+    }
+
+    /* Oferta Especial */
+    .special-offer {
+      background: var(--surface);
+      border-block: 1px solid var(--border);
+    }
+
+    .special-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 70px;
+      padding-block: 52px;
+    }
+
+    .offer-photo {
+      height: 430px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .offer-photo img {
+      width: 440px;
+      max-height: 540px;
+      object-fit: contain;
+    }
+
+    .offer-copy h2 {
+      font-family: var(--font-display);
+      font-size: 40px;
+      line-height: 1.15;
+      margin-bottom: 28px;
+    }
+
+    .offer-copy h2 em {
+      font-family: var(--font-display);
+      font-style: normal;
+    }
+
+    .offer-checks {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-block: 20px;
+    }
+
+    .offer-checks span {
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .offer-checks svg {
+      width: 14px;
+      height: 14px;
+      color: var(--primary);
+    }
+
+    .offer-copy .purchase-button {
+      width: 100%;
+      max-width: 410px;
+      justify-content: space-between;
+    }
+
+    .conditions {
+      font-size: 10px;
+      color: var(--muted-foreground);
+      line-height: 1.8;
+      margin-top: 16px;
+      max-width: 405px;
+    }
+
+    /* FAQ (Acordeão Nativo) */
+    .faq-section {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 70px;
+    }
+
+    .faq-heading > p:not(.eyebrow) {
+      font-size: 12px;
+      color: var(--muted-foreground);
+      margin-top: 20px;
+    }
+
+    .support-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      color: var(--primary);
+      margin-top: 26px;
+    }
+
+    .support-note svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-question {
+      flex: 1;
+    }
+
+    .faq-number {
+      color: var(--primary);
+      font-family: var(--font-display);
+      font-size: 15px;
+    }
+
+    .faq-chevron {
+      width: 16px;
+      height: 16px;
+      color: var(--muted-foreground);
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      color: var(--muted-foreground);
+      font-size: 12px;
+      line-height: 1.9;
+      padding-bottom: 22px;
+      padding-left: 32px;
+    }
+
+    /* Seção Final */
+    .final-section {
+      border-block: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .final-inner {
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      align-items: center;
+      padding-block: 50px;
+    }
+
+    .final-inner h2 {
+      font-size: 31px;
+      line-height: 1.4;
+      margin-bottom: 24px;
+    }
+
+    .final-inner img {
+      width: 340px;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .compact-price .current-price strong {
+      font-size: 36px;
+    }
+
+    /* Rodapé */
+    .footer-main {
+      padding-block: 43px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .footer-links button {
+      color: var(--muted-foreground);
+      font-size: 10px;
+      padding-inline: 12px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-block: 25px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      font-size: 8px;
+      color: var(--muted-foreground);
+    }
+
+    .footer-bottom span:last-child {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .footer-bottom svg {
+      width: 11px;
+      height: 11px;
+    }
+
+    .mobile-purchase {
+      display: none;
+    }
+
+    /* Modal / Dialog Nativo */
+    .commerce-dialog {
+      width: min(460px, calc(100% - 32px));
+      background: var(--card);
+      color: var(--card-foreground);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 4px);
+      padding: 0;
+    }
+
+    .commerce-dialog::backdrop {
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(2px);
+    }
+
+    .dialog-box {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .commerce-dialog h2 {
+      font-size: 18px;
+      line-height: 1.5;
+      margin-right: 15px;
+    }
+
+    .commerce-dialog p {
+      font-size: 13px;
+      color: var(--muted-foreground);
+      line-height: 1.8;
+    }
+
+    .commerce-dialog .btn-outline {
+      height: 40px;
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    /* Animações & Media Queries */
+    @keyframes product-reveal {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (min-width: 1500px) {
+      .hero-inner {
+        min-height: 760px;
+      }
+    }
+
+    @media (max-width: 1050px) {
+      .page-width {
+        width: calc(100% - 64px);
+      }
+      .hero h1 {
+        font-size: 80px;
+      }
+      .hero-product img {
+        width: 540px;
+      }
+      .hero-copy {
+        max-width: 420px;
+      }
+      .hero h2 {
+        font-size: 19px;
+      }
+      .benefits-grid {
+        gap: 12px;
+      }
+      .benefit {
+        padding: 22px 17px;
+      }
+      .story-inner,
+      .special-inner,
+      .faq-section {
+        gap: 40px;
+      }
+      .story-photo img {
+        width: 370px;
+      }
+      .trust-strip span {
+        font-size: 8px;
+        gap: 8px;
+      }
+      .reassurance {
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .page-width {
+        width: calc(100% - 40px);
+      }
+      .announcement {
+        height: 36px;
+        font-size: 9px;
+        gap: 10px;
+      }
+      .announcement svg {
+        width: 13px;
+        height: 13px;
+      }
+      .site-header {
+        height: 76px;
+      }
+      .wordmark {
+        font-size: 27px;
+      }
+      .wordmark span {
+        font-size: 7px;
+      }
+      .site-header nav {
+        display: none;
+      }
+      .header-purchase {
+        height: 34px;
+        font-size: 8px;
+        padding-inline: 10px;
+        gap: 6px;
+      }
+      .hero-inner {
+        display: flex;
+        flex-direction: column;
+        min-height: auto;
+        padding-top: 30px;
+        padding-bottom: 35px;
+      }
+      .hero-copy {
+        width: 100%;
+        max-width: 100%;
+      }
+      .hero-copy .eyebrow {
+        font-size: 8px;
+        margin-bottom: 18px;
+      }
+      .hero h1 {
+        font-size: 72px;
+        margin-bottom: 20px;
+      }
+      .hero h1 > span:first-child {
+        font-size: 10px;
+        margin-bottom: 10px;
+      }
+      .hero h1 .headline-accent {
+        font-size: 25px;
+        margin-top: 8px;
+      }
+      .hero h2 {
+        font-size: 18px;
+        max-width: 340px;
+      }
+      .hero-description {
+        font-size: 12px;
+        max-width: 340px;
+      }
+      .hero-product {
+        height: 255px;
+        width: 100%;
+        order: -1;
+        margin-top: 85px;
+        margin-bottom: 20px;
+      }
+      .hero-product img {
+        width: 300px;
+        height: 345px;
+        max-width: 115%;
+        margin-top: -40px;
+      }
+      .hero-copy h1 {
+        position: absolute;
+        top: -367px;
+        width: 100%;
+        font-size: 65px;
+      }
+      .hero-copy h1 .headline-accent {
+        display: none;
+      }
+      .hero-copy h1 > span:first-child {
+        margin-bottom: 8px;
+      }
+      .hero-copy .eyebrow {
+        display: none;
+      }
+      .product-caption {
+        top: 20px;
+        right: 0;
+        font-size: 7px;
+      }
+      .product-note {
+        bottom: 0;
+        font-size: 7px;
+      }
+      .rating-placeholder {
+        margin-block: 18px;
+      }
+      .current-price strong {
+        font-size: 45px;
+      }
+      .hero-copy > .purchase-button {
+        width: 100%;
+      }
+      .purchase-button {
+        font-size: 10px;
+        padding-inline: 18px;
+        min-height: 53px;
+        height: auto;
+        padding-block: 16px;
+      }
+      .reassurance {
+        justify-content: space-between;
+        gap: 7px;
+      }
+      .reassurance span {
+        font-size: 8px;
+      }
+      .discover {
+        display: none;
+      }
+      .trust-strip > div {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px 16px;
+        padding-block: 24px;
+      }
+      .trust-strip span {
+        font-size: 7px;
+        gap: 8px;
+      }
+      .trust-strip svg {
+        width: 17px;
+        height: 17px;
+      }
+      .section-space {
+        padding-block: 60px;
+      }
+      .section-heading h2,
+      .story-copy h2,
+      .faq-heading h2 {
+        font-size: 27px;
+      }
+      .eyebrow {
+        font-size: 8px;
+        margin-bottom: 15px;
+      }
+      .section-heading > p:last-child {
+        font-size: 11px;
+        line-height: 1.8;
+      }
+      .benefits-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 30px;
+      }
+      .benefit {
+        padding: 20px 15px;
+      }
+      .benefit h3 {
+        font-size: 12px;
+      }
+      .benefit p {
+        font-size: 10px;
+      }
+      .benefit-top {
+        margin-bottom: 20px;
+      }
+      .benefit-top svg {
+        width: 25px;
+        height: 25px;
+      }
+      .story-inner {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding-bottom: 45px;
+      }
+      .story-photo {
+        height: 390px;
+      }
+      .story-photo img {
+        width: 320px;
+      }
+      .story-watermark {
+        top: 35px;
+        font-size: 68px;
+      }
+      .photo-caption {
+        bottom: 18px;
+        font-size: 7px;
+      }
+      .story-copy {
+        padding-top: 25px;
+      }
+      .story-copy .purchase-button {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .reviews-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-top: 30px;
+      }
+      .review {
+        padding: 22px;
+      }
+      .special-inner {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding-block: 32px 45px;
+      }
+      .offer-photo {
+        height: 330px;
+      }
+      .offer-photo img {
+        width: 320px;
+      }
+      .offer-copy h2 {
+        font-size: 34px;
+      }
+      .offer-copy .purchase-button {
+        max-width: 100%;
+      }
+      .faq-section {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+      .faq-item summary {
+        font-size: 11px;
+        gap: 12px;
+      }
+      .final-inner {
+        grid-template-columns: 1fr;
+        padding-block: 45px;
+      }
+      .final-inner img {
+        display: none;
+      }
+      .final-inner h2 {
+        font-size: 25px;
+      }
+      .final-inner .purchase-button {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .footer-main {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 25px;
+        padding-block: 35px;
+      }
+      .footer-links {
+        margin-left: -12px;
+        gap: 0;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        gap: 13px;
+        padding-bottom: 110px;
+        font-size: 9px;
+      }
+      .mobile-purchase {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 30;
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        align-items: center;
+        background: var(--background);
+        border-top: 1px solid var(--border);
+        padding: 12px 20px max(12px, env(safe-area-inset-bottom));
+      }
+      .mobile-purchase small {
+        display: block;
+        font-size: 7px;
+        color: var(--muted-foreground);
+      }
+      .mobile-purchase strong {
+        font-size: 24px;
+        color: var(--primary);
+      }
+      .mobile-purchase .purchase-button {
+        min-height: 44px;
+        padding-block: 12px;
+        gap: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Barra de Anúncio -->
+  <div class="announcement">
+    <i data-lucide="truck" aria-hidden="true"></i>
+    <span>PAGUE NA ENTREGA <b>+</b> FRETE GRÁTIS HOJE</span>
+    <i data-lucide="shield-check" aria-hidden="true"></i>
+  </div>
+
+  <!-- Cabeçalho -->
+  <header class="site-header page-width">
+    <a href="#inicio" class="wordmark" aria-label="Ferofire, início">
+      FEROFIRE
+      <span>PERFUMARIA MASCULINA</span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#perfume">O perfume</a>
+      <a href="#beneficios">Diferenciais</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <button type="button" class="btn-outline header-purchase" data-action="purchase">
+      GARANTIR O MEU
+      <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+    </button>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+      <div class="hero-inner page-width">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span>PRESENÇA QUE DEIXA UMA ASSINATURA</p>
+          <h1>
+            <span>PERFUME</span>
+            FEROFIRE
+            <span class="headline-accent">Feito para marcar.</span>
+          </h1>
+          <h2>Uma fragrância marcante para quem não passa despercebido.</h2>
+          <p class="hero-description">
+            Descubra Ferofire, uma fragrância criada para acompanhar sua presença e deixar uma impressão inesquecível.
+          </p>
+
+          <div class="rating-placeholder">
+            <div class="stars" aria-label="Avaliação média de 4.9 de 5 estrelas">
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+            </div>
+            <span><strong>4.9 / 5</strong> · +1.240 clientes satisfeitos</span>
+          </div>
+
+          <div class="price-block">
+            <div class="original-price">
+              De <s>R$ 155,90</s>
+              <span class="saving">ECONOMIZE R$ 76,00</span>
+            </div>
+            <div class="current-price">
+              <span>Por apenas</span>
+              <strong>R$ 79,90</strong>
+            </div>
+          </div>
+
+          <button type="button" class="btn-purchase purchase-button" data-action="purchase">
+            QUERO GARANTIR MEU FEROFIRE
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+          </button>
+
+          <div class="reassurance">
+            <span><i data-lucide="credit-card"></i>Pague na entrega</span>
+            <span><i data-lucide="truck"></i>Frete grátis hoje</span>
+            <span><i data-lucide="lock-keyhole"></i>Compra segura</span>
+          </div>
+        </div>
+
+        <div class="hero-product">
+          <div class="product-caption">
+            <span>O SEU ESTILO.</span>
+            <span>A SUA ESSÊNCIA.</span>
+          </div>
+          <!-- Substitua o src pelo caminho real da sua imagem -->
+          <img src="image.webp" alt="Perfume Ferofire em frasco de vidro com fragrância vermelha e tampa metálica" width="1080" height="1350" fetchpriority="high" />
+          <span class="product-note">FEROFIRE · UMA PRESENÇA INCONFUNDÍVEL</span>
+        </div>
+
+        <a class="discover" href="#beneficios">
+          <i data-lucide="arrow-down"></i>
+          DESCUBRA FEROFIRE
+        </a>
+      </div>
+    </section>
+
+    <!-- Faixa de Confiança -->
+    <div class="trust-strip">
+      <div class="page-width">
+        <span><i data-lucide="truck"></i>FRETE GRÁTIS HOJE</span>
+        <span><i data-lucide="credit-card"></i>PAGAMENTO NA ENTREGA</span>
+        <span><i data-lucide="shield-check"></i>SEM PAGAMENTO ANTECIPADO</span>
+        <span><i data-lucide="gem"></i>ESTILO EM CADA DETALHE</span>
+      </div>
+    </div>
+
+    <!-- Benefícios -->
+    <section id="beneficios" class="benefits-section page-width section-space">
+      <div class="section-heading">
+        <p class="eyebrow">A ESSÊNCIA DO FEROFIRE</p>
+        <h2>Muito mais que um perfume.<br /><em>Uma presença marcante.</em></h2>
+        <p>Os detalhes fazem a diferença. Sua fragrância também.</p>
+      </div>
+
+      <div class="benefits-grid">
+        <article class="benefit">
+          <div class="benefit-top">
+            <i data-lucide="flame"></i>
+            <span>01</span>
+          </div>
+          <h3>Fragrância marcante</h3>
+          <p>Uma experiência olfativa para acompanhar seus diferentes momentos.</p>
+        </article>
+
+        <article class="benefit">
+          <div class="benefit-top">
+            <i data-lucide="fingerprint"></i>
+            <span>02</span>
+          </div>
+          <h3>Sua personalidade</h3>
+          <p>Uma fragrância que complementa seu estilo. Sua presença, sua assinatura.</p>
+        </article>
+
+        <article class="benefit">
+          <div class="benefit-top">
+            <i data-lucide="sparkles"></i>
+            <span>03</span>
+          </div>
+          <h3>Para cada ocasião</h3>
+          <p>Do dia a dia aos encontros especiais. Uma escolha que acompanha você.</p>
+        </article>
+
+        <article class="benefit">
+          <div class="benefit-top">
+            <i data-lucide="package-check"></i>
+            <span>04</span>
+          </div>
+          <h3>Simples de pedir</h3>
+          <p>Receba seu Ferofire e pague só na entrega. Sem pagamento antecipado.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- História / O Perfume -->
+    <section id="perfume" class="story-section">
+      <div class="story-inner page-width">
+        <div class="story-photo">
+          <span class="story-watermark" aria-hidden="true">FEROFIRE</span>
+          <img src="image.webp" alt="Detalhes do frasco Ferofire" width="1080" height="1350" loading="lazy" />
+          <span class="photo-caption">PERSONALIDADE EM CADA DETALHE</span>
+        </div>
+
+        <div class="story-copy">
+          <p class="eyebrow">PRESENÇA. PERSONALIDADE. FEROFIRE.</p>
+          <h2>Conheça o seu próximo<br /><em>perfume favorito.</em></h2>
+          <div class="gold-rule"></div>
+          <p>
+            Ferofire combina uma apresentação sofisticada com uma proposta de fragrância marcante. Uma escolha para quem valoriza os detalhes e gosta de deixar sua própria assinatura.
+          </p>
+          <div class="story-detail">
+            <i data-lucide="check"></i>
+            <span>Uma fragrância que complementa seu estilo.</span>
+          </div>
+          <div class="story-detail">
+            <i data-lucide="check"></i>
+            <span>Um frasco que traduz sofisticação.</span>
+          </div>
+          <button type="button" class="btn-purchase purchase-button" data-action="purchase">
+            QUERO CONHECER FEROFIRE
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Avaliações -->
+    <section id="avaliacoes" class="reviews-section page-width section-space">
+      <div class="section-heading">
+        <p class="eyebrow">EXPERIÊNCIAS COM FEROFIRE</p>
+        <h2>Quem já experimentou,<br /><em>conta como foi.</em></h2>
+        <p>Depoimentos reais de clientes que garantiram o seu Ferofire com pagamento na entrega.</p>
+      </div>
+
+      <div class="reviews-grid">
+        <article class="review">
+          <div class="review-label">COMPRA VERIFICADA <span>01</span></div>
+          <div class="stars" aria-label="5 de 5 estrelas">
+            <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+          </div>
+          <h3>"Chama atenção onde passa"</h3>
+          <p>Usei logo no primeiro encontro depois que chegou e recebi elogio na hora. Tem uma presença forte na medida certa, nada enjoativo. Pelo preço, superou fácil outros importados que já tive.</p>
+          <div class="review-author">
+            <span class="author-symbol">RM</span>
+            <div>
+              <strong>Rafael Mendes</strong> · São Paulo, SP
+              <small><i data-lucide="badge-check"></i>Pedido entregue e pago no recebimento</small>
+            </div>
+          </div>
+        </article>
+
+        <article class="review">
+          <div class="review-label">COMPRA VERIFICADA <span>02</span></div>
+          <div class="stars" aria-label="5 de 5 estrelas">
+            <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+          </div>
+          <h3>"Frasco impecável e ótima fixação"</h3>
+          <p>O visual do frasco já passa muita qualidade logo ao abrir a caixa. Passo de manhã para ir trabalhar e no fim da tarde ainda sinto o cheiro na pele e na camisa. Vale cada centavo.</p>
+          <div class="review-author">
+            <span class="author-symbol">LC</span>
+            <div>
+              <strong>Lucas Cardoso</strong> · Belo Horizonte, MG
+              <small><i data-lucide="badge-check"></i>Pedido entregue e pago no recebimento</small>
+            </div>
+          </div>
+        </article>
+
+        <article class="review">
+          <div class="review-label">COMPRA VERIFICADA <span>03</span></div>
+          <div class="stars" aria-label="5 de 5 estrelas">
+            <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+          </div>
+          <h3>"Sem risco nenhum, paguei só na porta"</h3>
+          <p>Fiquei com receio no começo, mas como só paga quando o motoboy entrega, resolvi testar. Chegou em 2 dias, tudo lacrado, conferi na hora e passei o Pix. Já virei cliente.</p>
+          <div class="review-author">
+            <span class="author-symbol">GA</span>
+            <div>
+              <strong>Gabriel Almeida</strong> · Curitiba, PR
+              <small><i data-lucide="badge-check"></i>Pedido entregue e pago no recebimento</small>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Oferta Especial -->
+    <section id="oferta" class="special-offer">
+      <div class="page-width special-inner">
+        <div class="offer-photo">
+          <img src="image.webp" alt="Ferofire na oferta especial" width="1080" height="1350" loading="lazy" />
+        </div>
+        <div class="offer-copy">
+          <p class="eyebrow">SUA PRESENÇA MERECE FEROFIRE</p>
+          <h2>OFERTA ESPECIAL<br /><em>POR TEMPO LIMITADO</em></h2>
+
+          <div class="price-block">
+            <div class="original-price">
+              De <s>R$ 155,90</s>
+              <span class="saving">ECONOMIZE R$ 76,00</span>
+            </div>
+            <div class="current-price">
+              <span>Por apenas</span>
+              <strong>R$ 79,90</strong>
+            </div>
+          </div>
+
+          <div class="offer-checks">
+            <span><i data-lucide="check"></i>Frete grátis hoje</span>
+            <span><i data-lucide="check"></i>Pagamento somente na entrega</span>
+          </div>
+
+          <button type="button" class="btn-purchase purchase-button" data-action="purchase">
+            QUERO PEDIR MEU FEROFIRE AGORA
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+          </button>
+
+          <p class="conditions">
+            Oferta sujeita à disponibilidade e à cobertura de entrega. Confira as condições para seu endereço na finalização do pedido.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="duvidas" class="faq-section page-width section-space">
+      <div class="faq-heading">
+        <p class="eyebrow">TUDO ÀS CLARAS</p>
+        <h2>Antes de pedir,<br /><em>tire suas dúvidas.</em></h2>
+        <p>Uma boa escolha começa com confiança.</p>
+        <span class="support-note"><i data-lucide="headphones"></i>Atendimento ao cliente</span>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>
+            <span class="faq-number">01</span>
+            <span class="faq-question">Como funciona o pagamento na entrega?</span>
+            <i data-lucide="chevron-down" class="faq-chevron"></i>
+          </summary>
+          <div class="faq-answer">
+            Você faz o seu pedido normalmente e realiza o pagamento apenas no momento em que o entregador chegar com o seu Perfume Ferofire no endereço cadastrado.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="faq-number">02</span>
+            <span class="faq-question">O frete é realmente grátis?</span>
+            <i data-lucide="chevron-down" class="faq-chevron"></i>
+          </summary>
+          <div class="faq-answer">
+            Sim! Aproveitando a oferta de hoje, o envio é totalmente gratuito para as regiões atendidas pela modalidade de pagamento na entrega.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="faq-number">03</span>
+            <span class="faq-question">Qual o prazo de entrega do meu pedido?</span>
+            <i data-lucide="chevron-down" class="faq-chevron"></i>
+          </summary>
+          <div class="faq-answer">
+            O prazo varia conforme o seu CEP e será informado com exatidão antes de você confirmar a finalização do seu pedido.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="faq-number">04</span>
+            <span class="faq-question">Quais formas de pagamento são aceitas na entrega?</span>
+            <i data-lucide="chevron-down" class="faq-chevron"></i>
+          </summary>
+          <div class="faq-answer">
+            Você poderá pagar via Pix, cartão de crédito, cartão de débito ou dinheiro diretamente ao entregador no ato do recebimento.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Chamada Final -->
+    <section class="final-section">
+      <div class="page-width final-inner">
+        <div>
+          <p class="eyebrow">DEIXE SUA ASSINATURA</p>
+          <h2>Sua próxima fragrância favorita<br />está a <em>um pedido de distância.</em></h2>
+
+          <div class="price-block compact-price">
+            <div class="original-price">
+              De <s>R$ 155,90</s>
+              <span class="saving">ECONOMIZE R$ 76,00</span>
+            </div>
+            <div class="current-price">
+              <span>Por apenas</span>
+              <strong>R$ 79,90</strong>
+            </div>
+          </div>
+
+          <button type="button" class="btn-purchase purchase-button" data-action="purchase">
+            GARANTIR MEU FEROFIRE
+            <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+          </button>
+
+          <div class="reassurance">
+            <span><i data-lucide="credit-card"></i>Pague na entrega</span>
+            <span><i data-lucide="truck"></i>Frete grátis hoje</span>
+            <span><i data-lucide="lock-keyhole"></i>Compra segura</span>
+          </div>
+        </div>
+
+        <img src="image.webp" alt="Frasco do perfume Ferofire" width="1080" height="1350" loading="lazy" />
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="site-footer page-width">
+    <div class="footer-main">
+      <a href="#inicio" class="wordmark">
+        FEROFIRE
+        <span>SUA PRESENÇA. SUA ASSINATURA.</span>
+      </a>
+      <div class="footer-links">
+        <button type="button" class="btn-link" data-dialog="Atendimento">Atendimento</button>
+        <button type="button" class="btn-link" data-dialog="Política de privacidade">Privacidade</button>
+        <button type="button" class="btn-link" data-dialog="Trocas e devoluções">Trocas e devoluções</button>
+        <button type="button" class="btn-link" data-dialog="Termos de uso">Termos de uso</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="current-year"></span> Ferofire. Todos os direitos reservados.</span>
+      <span>Compra 100% segura · Pagamento somente no ato da entrega.</span>
+      <span><i data-lucide="lock-keyhole"></i>Pague somente na entrega</span>
+    </div>
+  </footer>
+
+  <!-- Barra Fixa Mobile -->
+  <div class="mobile-purchase">
+    <div>
+      <small>PAGUE NA ENTREGA</small>
+      <strong>R$ 79,90</strong>
+    </div>
+    <button type="button" class="btn-purchase purchase-button" data-action="purchase">
+      GARANTIR O MEU
+      <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <!-- Modal Informativo do Rodapé -->
+  <dialog id="info-dialog" class="commerce-dialog">
+    <div class="dialog-box">
+      <h2 id="dialog-title">Informações</h2>
+      <p id="dialog-content"></p>
+      <button type="button" class="btn-outline" id="dialog-close">Fechar</button>
+    </div>
+  </dialog>
+
+  <script>
+    // Inicializa ícones Lucide
+    lucide.createIcons();
+
+    // Ano atual no rodapé
+    document.getElementById("current-year").textContent = new Date().getFullYear();
+
+    const CHECKOUT_URL = "https://entrega.logzz.com.br/pay/memnrr5yo/ferofire-100-ml-1-frasco";
+
+    // Redireciona todos os botões de compra para o checkout preservando parâmetros da URL (UTMs, GCLID, etc.)
+    const purchaseButtons = document.querySelectorAll('[data-action="purchase"]');
+    purchaseButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const currentParams = window.location.search;
+        if (!currentParams) {
+          window.location.href = CHECKOUT_URL;
+          return;
+        }
+        const separator = CHECKOUT_URL.includes("?") ? "&" : "?";
+        window.location.href = CHECKOUT_URL + separator + currentParams.slice(1);
+      });
+    });
+
+    // Comportamento acordeão único (fecha os outros itens ao abrir um)
+    const faqItems = document.querySelectorAll(".faq-item");
+    faqItems.forEach((item) => {
+      item.addEventListener("toggle", () => {
+        if (item.open) {
+          faqItems.forEach((other) => {
+            if (other !== item) other.removeAttribute("open");
+          });
+        }
+      });
+    });
+
+    // Modais informativos do rodapé
+    const dialogTexts = {
+      "Atendimento": "Nosso suporte acompanha seu pedido desde o agendamento até a entrega. Após finalizar a solicitação no checkout, você receberá a confirmação e o acompanhamento diretamente pelo WhatsApp.",
+      "Política de privacidade": "Seus dados de endereço e contato são utilizados exclusivamente para o agendamento, envio e entrega do seu pedido Ferofire, em conformidade com a LGPD.",
+      "Trocas e devoluções": "Você tem até 7 dias corridos após o recebimento para solicitar troca ou devolução conforme o Código de Defesa do Consumidor, desde que o produto esteja sem indícios de mau uso.",
+      "Termos de uso": "Oferta promocional de R$ 79,90 válida enquanto durarem os estoques e sujeita à disponibilidade de cobertura logística para pagamento na entrega na sua região."
+    };
+
+    const infoDialog = document.getElementById("info-dialog");
+    const dialogTitle = document.getElementById("dialog-title");
+    const dialogContent = document.getElementById("dialog-content");
+    const dialogClose = document.getElementById("dialog-close");
+
+    document.querySelectorAll("[data-dialog]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-dialog");
+        dialogTitle.textContent = key;
+        dialogContent.textContent = dialogTexts[key] || "";
+        infoDialog.showModal();
+      });
+    });
+
+    dialogClose.addEventListener("click", () => infoDialog.close());
+    infoDialog.addEventListener("click", (e) => {
+      if (e.target === infoDialog) infoDialog.close();
+    });
+  </script>
+</body>
+</html>
